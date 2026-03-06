@@ -1,0 +1,123 @@
+<% layout("layouts/boilerplate") -%>
+<div class="row">
+  <div class="col-8 offset-2">
+    <br />
+    <h1>Create a new listing</h1>
+    <br />
+    <form
+      method="post"
+      action="/listings"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <!--Enctype is used to set form to send files -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="listing[title]"
+          placeholder="Enter Title"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Title Looks good!</div>
+        <div class="invalid-feedback">Please select a valid title.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          name="listing[description]"
+          placeholder="Enter Description"
+          class="form-control"
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please select a valid description.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="category" class="form-label">
+          <i class="fa-solid fa-layer-group"></i>
+          Category
+        </label>
+        <select
+          id="category"
+          name="listing[category]"
+          class="form-select"
+          required
+        >
+          <option value="" selected disabled>Select Category</option>
+          <option value="trending">Trending</option>
+          <option value="rooms">Rooms</option>
+          <option value="iconic-cities">Iconic Cities</option>
+          <option value="castles">Castles</option>
+          <option value="camping">Camping</option>
+          <option value="farms">Farms</option>
+          <option value="arctic">Arctic</option>
+          <option value="domes">Domes</option>
+          <option value="boats">Boats</option>
+        </select>
+
+        <div class="invalid-feedback">Please select a valid category.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">IUpload Listing Image</label>
+        <input
+          type="file"
+          id="image"
+          name="listing[image]"
+          class="form-control"
+          required
+        />
+        <!--input type = file to send files(Image)-->
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            id="price"
+            name="listing[price]"
+            placeholder="Enter Price"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please select a valid number.</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            id="country"
+            name="listing[country]"
+            placeholder="Enter Country"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please select a valid country.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          id="location"
+          name="listing[location]"
+          placeholder="Enter Location"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please select a valid location.</div>
+      </div>
+      <br />
+      <button type="submit" class="btn btn-dark add-btn">Submit</button>
+      <br /><br />
+    </form>
+  </div>
+</div>

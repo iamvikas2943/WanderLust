@@ -1,0 +1,272 @@
+<% layout("layouts/boilerplate") -%>
+
+<style>
+
+/* ================= FILTER BAR ================= */
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  overflow-x: auto;
+  padding: 15px 10px;
+  margin-top: 10px;
+  border-bottom: 1px solid #eee;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filters a {
+  text-decoration: none;
+  color: #010101;
+}
+
+
+/* ================= FILTER ICON ================= */
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  opacity: 0.75;
+}
+
+.filter i {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.filter span {
+  font-size: 0.75rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.filter:hover {
+  opacity: 1;
+  background: #f8f8f8;
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+
+/* ================= TAX SWITCH ================= */
+
+.tax-toggle {
+  margin-left: auto;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.tax-toggle label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.tax-info {
+  display: none;
+}
+
+
+/* ================= CARDS ================= */
+
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card img {
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.card-text {
+  font-size: 0.95rem;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+/* ================= LISTING LINK ================= */
+
+.listing-link {
+  text-decoration: none;
+  color: black;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .tax-toggle {
+    flex-shrink: 0;
+  }
+
+}
+
+</style>
+
+
+
+<!-- ================= FILTERS ================= -->
+
+<div class="filters">
+
+  <a href="/listings/category/trending" class="filter">
+    <i class="fa-solid fa-fire"></i>
+    <span>Trending</span>
+  </a>
+
+  <a href="/listings/category/rooms" class="filter">
+    <i class="fa-solid fa-couch"></i>
+    <span>Rooms</span>
+  </a>
+
+  <a href="/listings/category/iconic-cities" class="filter">
+    <i class="fa-solid fa-city"></i>
+    <span>Iconic Cities</span>
+  </a>
+
+  <a href="/listings/category/castles" class="filter">
+    <i class="fa-brands fa-fort-awesome"></i>
+    <span>Castles</span>
+  </a>
+
+  <a href="/listings/category/camping" class="filter">
+    <i class="fa-solid fa-tents"></i>
+    <span>Camping</span>
+  </a>
+
+  <a href="/listings/category/farms" class="filter">
+    <i class="fa-solid fa-tractor"></i>
+    <span>Farms</span>
+  </a>
+
+  <a href="/listings/category/arctic" class="filter">
+    <i class="fa-solid fa-person-skiing"></i>
+    <span>Arctic</span>
+  </a>
+
+  <a href="/listings/category/domes" class="filter">
+    <i class="fa-solid fa-landmark-dome"></i>
+    <span>Domes</span>
+  </a>
+
+  <a href="/listings/category/boats" class="filter">
+    <i class="fa-solid fa-sailboat"></i>
+    <span>Boats</span>
+  </a>
+
+  <!-- ================= TAX TOGGLE ================= -->
+
+  <div class="tax-toggle">
+    <div class="form-check form-switch">
+
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="switchCheckDefault"
+      >
+
+      <label
+        class="form-check-label"
+        for="switchCheckDefault"
+      >
+        Display total after Taxes
+      </label>
+
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- ================= LISTINGS ================= -->
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-4 g-4">
+
+  <% for (let listing of allListings) { %>
+
+    <a href="/listings/<%= listing.id %>" class="listing-link">
+
+      <div class="card col">
+
+        <img
+          src="<%= listing.image.url %>"
+          class="card-img-top"
+          alt="listing_image"
+          style="height: 20rem; object-fit: cover;"
+        >
+
+        <div class="card-img-overlay"></div>
+
+        <div class="card-body">
+
+          <p class="card-text">
+
+            <b><%= listing.title %></b>
+            <br>
+
+            &#8377;<%= listing.price.toLocaleString("en-IN") %> /night
+
+            <i class="tax-info"> +18% GST</i>
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  <% } %>
+
+</div>
+
+
+
+<script>
+
+  let taxSwitch = document.getElementById("switchCheckDefault");
+
+  taxSwitch.addEventListener("click", () => {
+
+    let taxInfo = document.getElementsByClassName("tax-info");
+
+    for (let info of taxInfo) {
+
+      if (info.style.display !== "inline") {
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      }
+
+    }
+
+  });
+
+</script>

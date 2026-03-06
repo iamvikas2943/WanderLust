@@ -1,0 +1,17 @@
+<!-- success is a [] so it exists ,but inside it its value should also exist then only we want to show flash msg ,thats why success.length -->
+<% if(success && success.length){ %>
+  <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+  <%=success%> <!-- res.locals.success k andar wala -->
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+
+<% if(error && error.length){ %>
+  <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+  <%=error%> <!-- res.locals.error k andar wala -->
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+
